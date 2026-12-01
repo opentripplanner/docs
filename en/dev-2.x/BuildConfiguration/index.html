@@ -4697,7 +4697,7 @@ and a new one is written, so old versioned files can be deleted safely at any ti
 
 <p><strong>Since version:</strong> <code>2.10</code> ∙ <strong>Type:</strong> <code>enum set</code> ∙ <strong>Cardinality:</strong> <code>Optional</code> <br />
 <strong>Path:</strong> /cache <br />
-<strong>Enum values:</strong> <code>elevation</code> | <code>visibility</code></p>
+<strong>Enum values:</strong> <code>elevation</code></p>
 <p>Which graph-build computations to cache between builds.</p>
 <ul>
 <li><code>elevation</code> Caches the elevation profile sampled for every street edge. The cache key is the encoded edge
@@ -4705,12 +4705,7 @@ and a new one is written, so old versioned files can be deleted safely at any ti
    removed edges are omitted from the next save).</li>
 </ul>
 <p><strong>Delete the elevation cache when the DEM source file is replaced</strong>, because edge geometries
-   are unchanged but the sampled height values would be stale.
- - <code>visibility</code> Caches pre-computed visibility graphs for walkable OSM areas (parks, plazas, etc.). The cache
-   key is a hash of the OSM entity IDs and all polygon coordinates, so any geometry change
-   causes a cache miss automatically. Only entries accessed during a build are written back, so
-   deleted areas are pruned from the saved file automatically.</p>
-<p><strong>The visibility cache never needs to be deleted manually.</strong></p>
+   are unchanged but the sampled height values would be stale.</p>
 <p>When not set, all tasks are enabled. Omit a task from the list to disable its cache.</p>
 <h3 id="dem">dem</h3>
 
