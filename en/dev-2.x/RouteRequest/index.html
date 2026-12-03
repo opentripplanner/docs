@@ -4552,6 +4552,22 @@
 <td style="text-align: center;">2.0</td>
 </tr>
 <tr>
+<td>   reluctance</td>
+<td style="text-align: center;"><code>double</code></td>
+<td>A multiplier for how bad moving in a wheelchair is, compared to being in transit.</td>
+<td style="text-align: center;"><em>Optional</em></td>
+<td><code>2.0</code></td>
+<td style="text-align: center;">2.11</td>
+</tr>
+<tr>
+<td>   <a href="#rd_wheelchairAccessibility_safetyFactor">safetyFactor</a></td>
+<td style="text-align: center;"><code>double</code></td>
+<td>How much the safety of the streets is considered.</td>
+<td style="text-align: center;"><em>Optional</em></td>
+<td><code>1.0</code></td>
+<td style="text-align: center;">2.11</td>
+</tr>
+<tr>
 <td>   <a href="#rd_wheelchairAccessibility_slopeExceededReluctance">slopeExceededReluctance</a></td>
 <td style="text-align: center;"><code>double</code></td>
 <td>How much streets with high slope should be avoided.</td>
@@ -4560,12 +4576,28 @@
 <td style="text-align: center;">2.2</td>
 </tr>
 <tr>
+<td>   speed</td>
+<td style="text-align: center;"><code>double</code></td>
+<td>The walking speed of a wheelchair user, in meters per second.</td>
+<td style="text-align: center;"><em>Optional</em></td>
+<td><code>1.0</code></td>
+<td style="text-align: center;">2.11</td>
+</tr>
+<tr>
 <td>   <a href="#rd_wheelchairAccessibility_stairsReluctance">stairsReluctance</a></td>
 <td style="text-align: center;"><code>double</code></td>
 <td>How much stairs should be avoided.</td>
 <td style="text-align: center;"><em>Optional</em></td>
 <td><code>100.0</code></td>
 <td style="text-align: center;">2.2</td>
+</tr>
+<tr>
+<td>   stairsTimeFactor</td>
+<td style="text-align: center;"><code>double</code></td>
+<td>How much more time does it take to traverse a flight of stairs compared to a similar horizontal length.</td>
+<td style="text-align: center;"><em>Optional</em></td>
+<td><code>5.0</code></td>
+<td style="text-align: center;">2.11</td>
 </tr>
 <tr>
 <td>   elevator</td>
@@ -5456,6 +5488,13 @@ speed of pedestrians on stairs. Transportation Planning and Technology, 33(2), 1
 <strong>Path:</strong> /routingDefaults/wheelchairAccessibility </p>
 <p>The maximum slope as a fraction of 1.</p>
 <p>9 percent would be <code>0.09</code></p>
+<h3 id="rd_wheelchairAccessibility_safetyFactor">safetyFactor</h3>
+
+<p><strong>Since version:</strong> <code>2.11</code> ∙ <strong>Type:</strong> <code>double</code> ∙ <strong>Cardinality:</strong> <code>Optional</code> ∙ <strong>Default value:</strong> <code>1.0</code> <br />
+<strong>Path:</strong> /routingDefaults/wheelchairAccessibility </p>
+<p>How much the safety of the streets is considered.</p>
+<p>A value between 0.0 and 1.0. If it is 0.0, the safety is ignored. If it is 1.0, the walk
+safety factor of the street is applied in whole as a multiplier on the cost.</p>
 <h3 id="rd_wheelchairAccessibility_slopeExceededReluctance">slopeExceededReluctance</h3>
 
 <p><strong>Since version:</strong> <code>2.2</code> ∙ <strong>Type:</strong> <code>double</code> ∙ <strong>Cardinality:</strong> <code>Optional</code> ∙ <strong>Default value:</strong> <code>1.0</code> <br />
@@ -5636,16 +5675,20 @@ include stairs as a last result.</p>
 <a id="__codelineno-0-154" name="__codelineno-0-154" href="#__codelineno-0-154"></a><span class="w">      </span><span class="nt">&quot;inaccessibleStreetReluctance&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span>
 <a id="__codelineno-0-155" name="__codelineno-0-155" href="#__codelineno-0-155"></a><span class="w">      </span><span class="nt">&quot;maxSlope&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mf">0.083</span><span class="p">,</span>
 <a id="__codelineno-0-156" name="__codelineno-0-156" href="#__codelineno-0-156"></a><span class="w">      </span><span class="nt">&quot;slopeExceededReluctance&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-0-157" name="__codelineno-0-157" href="#__codelineno-0-157"></a><span class="w">      </span><span class="nt">&quot;stairsReluctance&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">100</span>
-<a id="__codelineno-0-158" name="__codelineno-0-158" href="#__codelineno-0-158"></a><span class="w">    </span><span class="p">},</span>
-<a id="__codelineno-0-159" name="__codelineno-0-159" href="#__codelineno-0-159"></a><span class="w">    </span><span class="nt">&quot;directTransitSearch&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-160" name="__codelineno-0-160" href="#__codelineno-0-160"></a><span class="w">      </span><span class="nt">&quot;enabled&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<a id="__codelineno-0-161" name="__codelineno-0-161" href="#__codelineno-0-161"></a><span class="w">      </span><span class="nt">&quot;costRelaxFunction&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;15m + 1.5t&quot;</span><span class="p">,</span>
-<a id="__codelineno-0-162" name="__codelineno-0-162" href="#__codelineno-0-162"></a><span class="w">      </span><span class="nt">&quot;maxAccessEgressDuration&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;5m&quot;</span><span class="p">,</span>
-<a id="__codelineno-0-163" name="__codelineno-0-163" href="#__codelineno-0-163"></a><span class="w">      </span><span class="nt">&quot;extraAccessEgressReluctance&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
-<a id="__codelineno-0-164" name="__codelineno-0-164" href="#__codelineno-0-164"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-0-165" name="__codelineno-0-165" href="#__codelineno-0-165"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-0-166" name="__codelineno-0-166" href="#__codelineno-0-166"></a><span class="p">}</span>
+<a id="__codelineno-0-157" name="__codelineno-0-157" href="#__codelineno-0-157"></a><span class="w">      </span><span class="nt">&quot;stairsReluctance&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<a id="__codelineno-0-158" name="__codelineno-0-158" href="#__codelineno-0-158"></a><span class="w">      </span><span class="nt">&quot;speed&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<a id="__codelineno-0-159" name="__codelineno-0-159" href="#__codelineno-0-159"></a><span class="w">      </span><span class="nt">&quot;reluctance&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span>
+<a id="__codelineno-0-160" name="__codelineno-0-160" href="#__codelineno-0-160"></a><span class="w">      </span><span class="nt">&quot;stairsTimeFactor&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mf">4.0</span><span class="p">,</span>
+<a id="__codelineno-0-161" name="__codelineno-0-161" href="#__codelineno-0-161"></a><span class="w">      </span><span class="nt">&quot;safetyFactor&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span>
+<a id="__codelineno-0-162" name="__codelineno-0-162" href="#__codelineno-0-162"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-0-163" name="__codelineno-0-163" href="#__codelineno-0-163"></a><span class="w">    </span><span class="nt">&quot;directTransitSearch&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-164" name="__codelineno-0-164" href="#__codelineno-0-164"></a><span class="w">      </span><span class="nt">&quot;enabled&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-0-165" name="__codelineno-0-165" href="#__codelineno-0-165"></a><span class="w">      </span><span class="nt">&quot;costRelaxFunction&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;15m + 1.5t&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-166" name="__codelineno-0-166" href="#__codelineno-0-166"></a><span class="w">      </span><span class="nt">&quot;maxAccessEgressDuration&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;5m&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-167" name="__codelineno-0-167" href="#__codelineno-0-167"></a><span class="w">      </span><span class="nt">&quot;extraAccessEgressReluctance&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<a id="__codelineno-0-168" name="__codelineno-0-168" href="#__codelineno-0-168"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-169" name="__codelineno-0-169" href="#__codelineno-0-169"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-0-170" name="__codelineno-0-170" href="#__codelineno-0-170"></a><span class="p">}</span>
 </code></pre></div>
 <!-- JSON-EXAMPLE END -->
 

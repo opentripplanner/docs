@@ -4084,7 +4084,7 @@ otherwise.</p>
 <td>How much more time does it take to walk a flight of stairs compared to walking a similar horizontal length.</td>
 <td style="text-align: center;"><em>Optional</em></td>
 <td><code>3.0</code></td>
-<td style="text-align: center;">2.10</td>
+<td style="text-align: center;">2.11</td>
 </tr>
 <tr>
 <td>   escalator</td>
@@ -4319,6 +4319,14 @@ otherwise.</p>
 <td style="text-align: center;">2.10</td>
 </tr>
 <tr>
+<td>   stairsTimeFactor</td>
+<td style="text-align: center;"><code>double</code></td>
+<td>How much more time does it take to traverse a flight of stairs in a wheelchair compared to a similar horizontal length.</td>
+<td style="text-align: center;"><em>Optional</em></td>
+<td><code>5.0</code></td>
+<td style="text-align: center;">2.11</td>
+</tr>
+<tr>
 <td>   elevator</td>
 <td style="text-align: center;"><code>object</code></td>
 <td>Configuration for when to use inaccessible elevators.</td>
@@ -4383,11 +4391,19 @@ otherwise.</p>
 <td style="text-align: center;">2.10</td>
 </tr>
 <tr>
+<td>            <a href="#transfers_wheelchair_profiles_0_userPreferences_safetyFactor">safetyFactor</a></td>
+<td style="text-align: center;"><code>double</code></td>
+<td>How much the safety of the streets is considered.</td>
+<td style="text-align: center;"><em>Optional</em></td>
+<td><code>1.0</code></td>
+<td style="text-align: center;">2.10</td>
+</tr>
+<tr>
 <td>            speed</td>
 <td style="text-align: center;"><code>double</code></td>
 <td>Speed of a traveler in a wheelchair, in meters per second.</td>
 <td style="text-align: center;"><em>Optional</em></td>
-<td><code>1.35</code></td>
+<td><code>1.0</code></td>
 <td style="text-align: center;">2.10</td>
 </tr>
 <tr>
@@ -4775,6 +4791,14 @@ profiles. Any string is allowed.</p>
 <strong>Path:</strong> /transfers/wheelchair/profiles/[0] </p>
 <p>Street-search preferences used to discover and cost this profile's paths.</p>
 <p>Optional. If it is not set, the defaults are used.</p>
+<h3 id="transfers_wheelchair_profiles_0_userPreferences_safetyFactor">safetyFactor</h3>
+
+<p><strong>Since version:</strong> <code>2.10</code> ∙ <strong>Type:</strong> <code>double</code> ∙ <strong>Cardinality:</strong> <code>Optional</code> ∙ <strong>Default value:</strong> <code>1.0</code> <br />
+<strong>Path:</strong> /transfers/wheelchair/profiles/[0]/userPreferences </p>
+<p>How much the safety of the streets is considered.</p>
+<p>A value between 0.0 and 1.0. If it is 0.0, the safety is ignored. If it is 1.0, the safety
+factor of the street is applied in whole as a multiplier on the cost, on top of the
+reluctance.</p>
 <h3 id="transfers_wheelchair_stop">stop</h3>
 
 <p><strong>Since version:</strong> <code>2.10</code> ∙ <strong>Type:</strong> <code>object</code> ∙ <strong>Cardinality:</strong> <code>Optional</code> <br />
