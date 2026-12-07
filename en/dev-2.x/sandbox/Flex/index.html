@@ -3305,11 +3305,13 @@
 <p>The GTFS feeds must conform to the final, approved version of the draft which has been merged into
 the <a href="https://gtfs.org/schedule/reference/">mainline specification</a> in March 2024.</p>
 <h3 id="experimental-features">Experimental features</h3>
-<p>This sandbox feature also has experimental support for the following fields:</p>
+<p>This sandbox feature also reads two experimental fields from <code>trips.txt</code>:</p>
 <ul>
-<li><code>safe_duration_factor</code></li>
-<li><code>safe_duration_offset</code></li>
+<li><code>safe_duration_factor</code>: a multiplier for the estimated travel time (default: <code>1.0</code>).</li>
+<li><code>safe_duration_offset</code>: a fixed adjustment in seconds (default: <code>0</code>).</li>
 </ul>
+<p>When applied, the adjustment multiplies the estimated travel time by the factor, rounds to the
+nearest second, and adds the offset.</p>
 <p>These features are currently
 <a href="https://github.com/MobilityData/gtfs-flex/pull/79">undergoing specification</a> and their definition
 might change. OTP's implementation will be also be changed so be careful when relying on this
