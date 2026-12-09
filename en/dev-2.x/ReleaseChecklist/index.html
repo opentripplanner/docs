@@ -3277,10 +3277,10 @@ manually is more tedious, but keeps eyes on each step and is less prone to failu
 <li>Rename the old milestone from <code>x.y (Next Release)</code> to <code>x.y</code>. All issues and PRs assigned to this
     milestone are automatically updated.</li>
 <li>Create a new milestone: <code>x.y+1 (Next Release)</code></li>
-<li>All PullRequests SHOULD have a milestone (except some very old ones)<ul>
-<li>Assign all <em>open</em> PRs to this new milestone <code>x.y+1 (Next Release)</code>.</li>
-<li>Assign all <em>closed</em> PRs without a milestone in the release to the released milestone <code>x.y</code>.
-  Make sure NOT to include very old PRs or PRs merged after the release(if any).</li>
+<li>All closed PullRequests SHOULD have a milestone (except some very old ones)<ul>
+<li>Check that all PRs merged in the release have the released milestone <code>x.y</code>. Make sure NOT to
+  include very old PRs or PRs merged after the release (if any).</li>
+<li>Check that all PRs closed without merge have the milestone <code>Rejected</code>.</li>
 </ul>
 </li>
 <li>Some issues have a milestone, but not all.<ul>
