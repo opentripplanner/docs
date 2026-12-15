@@ -3349,6 +3349,8 @@ trip can take the passenger, OTP uses the one that adds the least driving time.<
 <p>The ride is a leg with the mode <code>carpool</code>. Its times are those of the driver's trip: they are not
 moved to the requested time. Where the car cannot stop right at the origin, the destination or the
 transit stop, the passenger walks to or from a nearby place where it can.</p>
+<p>The leg shows the passenger's own ride from pickup to dropoff, not the driver's route past the stops
+of other passengers. Its times and distance do include those stops.</p>
 <p>These request parameters, named as in <a href="../../RouteRequest/"><code>routingDefaults</code></a>, apply to carpooling:</p>
 <ul>
 <li><code>car.reluctance</code>: the cost of the time in the car. Carpooling has no reluctance of its own.</li>
