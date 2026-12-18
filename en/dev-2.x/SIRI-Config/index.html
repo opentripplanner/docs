@@ -1826,6 +1826,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#siri-fm-elevator-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SIRI-FM Elevator Status
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SIRI-FM Elevator Status">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameter-details_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameter details
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-configuration_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3927,6 +3966,129 @@ renamed by the loader when processed:</p>
 <a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="p">}</span>
 </code></pre></div>
 <!-- siri-sx-lite END -->
+
+<h2 id="siri-fm-elevator-status">SIRI-FM Elevator Status</h2>
+<p>This updater reads the status of elevators from a SIRI-FM (Facility Monitoring) feed. It downloads
+the entire feed in a single HTTP GET request, and expects the status of all the elevators of the
+feed in each response, also the ones in service. An elevator that is not in the response keeps its
+last status, until OTP is restarted. A feed that only lists the elevators out of service is not
+supported: an elevator that is repaired would stay out of service. The <code>ValidityPeriod</code> of a
+<code>FacilityCondition</code> is ignored: a status applies as soon as it is received, also a closure that is
+announced for later.</p>
+<p>Several feeds can be configured, each with its own updater. Each elevator must be in one feed only:
+if two feeds report the same elevator, each response overwrites its status.</p>
+<p>An elevator that is out of service is not used by street routing, for example for wheelchair users.
+The regular transfers avoid it too, with alternative transfer paths generated at graph build.</p>
+<p><strong>The graph must be built with <code>elevatorAlternatives</code> in the transfer configuration.</strong> Without the
+alternative paths, the regular transfers do not follow the elevator status: a transfer through an
+elevator can keep using it while it is out of service, or stay missing after it is back in service,
+until OTP is restarted. OTP logs a warning at startup if this updater is configured and the graph
+has no alternative paths.</p>
+<p>The <code>FacilityRef</code> of a <code>FacilityCondition</code> must be the id of an elevator in the street graph. The
+ids of the elevators are read from the OSM tags configured with <code>elevatorRefTags</code> in the build
+configuration. A <code>FacilityCondition</code> whose features are given and do not include <code>lift</code> is ignored.</p>
+<!-- siri-fm-elevator BEGIN -->
+<!-- NOTE! This section is auto-generated. Do not change, change doc in code instead. -->
+
+<table>
+<thead>
+<tr>
+<th>Config Parameter</th>
+<th style="text-align: center;">Type</th>
+<th>Summary</th>
+<th style="text-align: center;">Req./Opt.</th>
+<th>Default Value</th>
+<th style="text-align: center;">Since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>type = "siri-fm-elevator"</td>
+<td style="text-align: center;"><code>enum</code></td>
+<td>The type of the updater.</td>
+<td style="text-align: center;"><em>Required</em></td>
+<td></td>
+<td style="text-align: center;">1.5</td>
+</tr>
+<tr>
+<td>frequency</td>
+<td style="text-align: center;"><code>duration</code></td>
+<td>How often the feed is polled.</td>
+<td style="text-align: center;"><em>Optional</em></td>
+<td><code>"PT1M"</code></td>
+<td style="text-align: center;">2.11</td>
+</tr>
+<tr>
+<td><a href="#u__17__unknownStatus">unknownStatus</a></td>
+<td style="text-align: center;"><code>enum</code></td>
+<td>How an elevator with an unknown status is treated.</td>
+<td style="text-align: center;"><em>Optional</em></td>
+<td><code>"in-service"</code></td>
+<td style="text-align: center;">2.11</td>
+</tr>
+<tr>
+<td><a href="#u__17__url">url</a></td>
+<td style="text-align: center;"><code>uri</code></td>
+<td>The URL of the SIRI-FM feed with the status of the elevators.</td>
+<td style="text-align: center;"><em>Required</em></td>
+<td></td>
+<td style="text-align: center;">2.11</td>
+</tr>
+<tr>
+<td><a href="#u__17__headers">headers</a></td>
+<td style="text-align: center;"><code>map of string</code></td>
+<td>HTTP headers to add to the request. Any header key, value can be inserted.</td>
+<td style="text-align: center;"><em>Optional</em></td>
+<td></td>
+<td style="text-align: center;">2.11</td>
+</tr>
+</tbody>
+</table>
+<h5 id="parameter-details_4">Parameter details</h5>
+<h4 id="u__17__unknownStatus">unknownStatus</h4>
+
+<p><strong>Since version:</strong> <code>2.11</code> ∙ <strong>Type:</strong> <code>enum</code> ∙ <strong>Cardinality:</strong> <code>Optional</code> ∙ <strong>Default value:</strong> <code>"in-service"</code> <br />
+<strong>Path:</strong> /updaters/[17] <br />
+<strong>Enum values:</strong> <code>in-service</code> | <code>out-of-service</code> | <code>keep-previous</code></p>
+<p>How an elevator with an unknown status is treated.</p>
+<p>The status <code>unknown</code> and <code>partiallyAvailable</code>, or a missing status, is unknown.</p>
+<ul>
+<li><code>in-service</code> The elevator is in service. This is the default.</li>
+<li><code>out-of-service</code> The elevator is out of service, and is not used.</li>
+<li><code>keep-previous</code> The elevator keeps the status it has. If it has none, it is in service.</li>
+</ul>
+<h4 id="u__17__url">url</h4>
+
+<p><strong>Since version:</strong> <code>2.11</code> ∙ <strong>Type:</strong> <code>uri</code> ∙ <strong>Cardinality:</strong> <code>Required</code> <br />
+<strong>Path:</strong> /updaters/[17] </p>
+<p>The URL of the SIRI-FM feed with the status of the elevators.</p>
+<p>The feed is polled with HTTP GET. Each response must contain the status of all the
+elevators of the feed, also the ones in service: an elevator that is not in it keeps its
+last status. The <code>FacilityRef</code> of a <code>FacilityCondition</code> is the id of the elevator, and
+must match an id of an elevator in the street graph, see <code>elevatorRefTags</code> in the build
+configuration.</p>
+<h4 id="u__17__headers">headers</h4>
+
+<p><strong>Since version:</strong> <code>2.11</code> ∙ <strong>Type:</strong> <code>map of string</code> ∙ <strong>Cardinality:</strong> <code>Optional</code> <br />
+<strong>Path:</strong> /updaters/[17] </p>
+<p>HTTP headers to add to the request. Any header key, value can be inserted.</p>
+<h5 id="example-configuration_4">Example configuration</h5>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">// router-config.json</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="p">{</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">"updaters"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">      </span><span class="nt">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"siri-fm-elevator"</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">      </span><span class="nt">"url"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"https://example.com/siri-lite/facility-monitoring/xml"</span><span class="p">,</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">      </span><span class="nt">"frequency"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"1m"</span><span class="p">,</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">      </span><span class="nt">"unknownStatus"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"keep-previous"</span><span class="p">,</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">      </span><span class="nt">"headers"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">        </span><span class="nt">"Authorization"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Some-Token"</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">}</span>
+</code></pre></div>
+<!-- siri-fm-elevator END -->
 
 
 
