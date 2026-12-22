@@ -3455,14 +3455,6 @@ times and stop pattern in the message. This is turned off by default and can be 
 <td style="text-align: center;">2.5</td>
 </tr>
 <tr>
-<td><a href="#u__11__fuzzyTripMatching">fuzzyTripMatching</a></td>
-<td style="text-align: center;"><code>boolean</code></td>
-<td><strong>Deprecated</strong>, use <code>fuzzyMatching</code>. If the fuzzy trip matcher should be used to match trips.</td>
-<td style="text-align: center;"><em>Optional</em></td>
-<td><code>false</code></td>
-<td style="text-align: center;">2.2</td>
-</tr>
-<tr>
 <td>prefetchCount</td>
 <td style="text-align: center;"><code>integer</code></td>
 <td>The number of messages to fetch from the subscription at a time.</td>
@@ -3555,14 +3547,6 @@ times and stop pattern in the message. This is turned off by default and can be 
 <strong>Path:</strong> /updaters/[11] </p>
 <p>Service Bus fully qualified namespace used for authentication.</p>
 <p>Has to be present for authenticationMethod FederatedIdentity.</p>
-<h4 id="u__11__fuzzyTripMatching">fuzzyTripMatching</h4>
-
-<p><strong>Since version:</strong> <code>2.2</code> ∙ <strong>Type:</strong> <code>boolean</code> ∙ <strong>Cardinality:</strong> <code>Optional</code> ∙ <strong>Default value:</strong> <code>false</code> <br />
-<strong>Path:</strong> /updaters/[11] </p>
-<p><strong>Deprecated</strong>, use <code>fuzzyMatching</code>. If the fuzzy trip matcher should be used to match trips.</p>
-<p><code>true</code> is the same as <code>"fuzzyMatching" : {}</code>. This parameter is ignored if <code>fuzzyMatching</code> is
-set, so both can be set in a configuration used by OTP versions with and without
-<code>fuzzyMatching</code>.</p>
 <h4 id="u__11__servicebus_url">servicebus-url</h4>
 
 <p><strong>Since version:</strong> <code>2.2</code> ∙ <strong>Type:</strong> <code>string</code> ∙ <strong>Cardinality:</strong> <code>Optional</code> <br />
@@ -3577,9 +3561,9 @@ set, so both can be set in a configuration used by OTP versions with and without
 <p>The fuzzy trip matcher identifies the scheduled trip of a SIRI-ET message by its last stop,
 line, service date and the aimed times of the first and last call. Use it for producers whose
 messages do not contain usable trip ids.</p>
-<p>If this parameter is set, fuzzy trip matching is enabled with the given options and the
-deprecated <code>fuzzyTripMatching</code> parameter is ignored. Use an empty object <code>{}</code> to enable fuzzy
-trip matching with the default options.</p>
+<p>If this parameter is set, fuzzy trip matching is enabled with the given options. Use an empty
+object <code>{}</code> to enable fuzzy trip matching with the default options. If it is not set, fuzzy
+trip matching is disabled.</p>
 <p>If a trip matches the aimed times exactly, it is used. Otherwise, if more than one trip matches
 within the time tolerance, the message is rejected.</p>
 <h4 id="u__11__fuzzyMatching_timeTolerance">timeTolerance</h4>
@@ -3681,14 +3665,6 @@ the chance that more than one trip matches, in which case the message is rejecte
 <td style="text-align: center;"><em>Optional</em></td>
 <td></td>
 <td style="text-align: center;">2.5</td>
-</tr>
-<tr>
-<td>fuzzyTripMatching</td>
-<td style="text-align: center;"><code>boolean</code></td>
-<td>Ignored. The SX updater does not use fuzzy trip matching.</td>
-<td style="text-align: center;"><em>Optional</em></td>
-<td><code>false</code></td>
-<td style="text-align: center;">2.2</td>
 </tr>
 <tr>
 <td>prefetchCount</td>

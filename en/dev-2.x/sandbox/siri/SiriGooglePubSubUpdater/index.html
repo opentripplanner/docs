@@ -3301,14 +3301,6 @@ provided by a Google Cloud PubSub topic.</p>
 <td style="text-align: center;">2.1</td>
 </tr>
 <tr>
-<td><a href="#u__12__fuzzyTripMatching">fuzzyTripMatching</a></td>
-<td style="text-align: center;"><code>boolean</code></td>
-<td><strong>Deprecated</strong>, use <code>fuzzyMatching</code>. If the fuzzy trip matcher should be used to match trips.</td>
-<td style="text-align: center;"><em>Optional</em></td>
-<td><code>false</code></td>
-<td style="text-align: center;">2.1</td>
-</tr>
-<tr>
 <td><a href="#u__12__initialGetDataTimeout">initialGetDataTimeout</a></td>
 <td style="text-align: center;"><code>duration</code></td>
 <td>Timeout for retrieving the recent history of SIRI-ET messages.</td>
@@ -3383,14 +3375,6 @@ provided by a Google Cloud PubSub topic.</p>
 <p>Optionally the updater can download the recent history of SIRI-ET messages from this URL.
 If this parameter is set, the updater will be marked as initialized (primed) only when
 the message history is fully downloaded and applied.</p>
-<h4 id="u__12__fuzzyTripMatching">fuzzyTripMatching</h4>
-
-<p><strong>Since version:</strong> <code>2.1</code> ∙ <strong>Type:</strong> <code>boolean</code> ∙ <strong>Cardinality:</strong> <code>Optional</code> ∙ <strong>Default value:</strong> <code>false</code> <br />
-<strong>Path:</strong> /updaters/[12] </p>
-<p><strong>Deprecated</strong>, use <code>fuzzyMatching</code>. If the fuzzy trip matcher should be used to match trips.</p>
-<p><code>true</code> is the same as <code>"fuzzyMatching" : {}</code>. This parameter is ignored if <code>fuzzyMatching</code> is
-set, so both can be set in a configuration used by OTP versions with and without
-<code>fuzzyMatching</code>.</p>
 <h4 id="u__12__initialGetDataTimeout">initialGetDataTimeout</h4>
 
 <p><strong>Since version:</strong> <code>2.1</code> ∙ <strong>Type:</strong> <code>duration</code> ∙ <strong>Cardinality:</strong> <code>Optional</code> ∙ <strong>Default value:</strong> <code>"PT30S"</code> <br />
@@ -3423,9 +3407,9 @@ The topic and the subscription can be hosted in two different projects.</p>
 <p>The fuzzy trip matcher identifies the scheduled trip of a SIRI-ET message by its last stop,
 line, service date and the aimed times of the first and last call. Use it for producers whose
 messages do not contain usable trip ids.</p>
-<p>If this parameter is set, fuzzy trip matching is enabled with the given options and the
-deprecated <code>fuzzyTripMatching</code> parameter is ignored. Use an empty object <code>{}</code> to enable fuzzy
-trip matching with the default options.</p>
+<p>If this parameter is set, fuzzy trip matching is enabled with the given options. Use an empty
+object <code>{}</code> to enable fuzzy trip matching with the default options. If it is not set, fuzzy
+trip matching is disabled.</p>
 <p>If a trip matches the aimed times exactly, it is used. Otherwise, if more than one trip matches
 within the time tolerance, the message is rejected.</p>
 <h4 id="u__12__fuzzyMatching_timeTolerance">timeTolerance</h4>
@@ -3451,13 +3435,12 @@ the chance that more than one trip matches, in which case the message is rejecte
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">      </span><span class="nt">"subscriptionProjectName"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"google_pubsub_subscription_project_name"</span><span class="p">,</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">      </span><span class="nt">"topicName"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"estimated_timetables"</span><span class="p">,</span>
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">      </span><span class="nt">"dataInitializationUrl"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"https://example.com/some/path"</span><span class="p">,</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">      </span><span class="nt">"fuzzyTripMatching"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">      </span><span class="nt">"fuzzyMatching"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">        </span><span class="nt">"timeTolerance"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"59s"</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">      </span><span class="p">}</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">  </span><span class="p">]</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="p">}</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">      </span><span class="nt">"fuzzyMatching"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">        </span><span class="nt">"timeTolerance"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"59s"</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="p">}</span>
 </code></pre></div>
 <!-- siri-et-google-pubsub-updater END -->
 

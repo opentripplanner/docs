@@ -3420,14 +3420,6 @@ responds only with the newest data.</p>
 <td style="text-align: center;">2.0</td>
 </tr>
 <tr>
-<td><a href="#u__8__fuzzyTripMatching">fuzzyTripMatching</a></td>
-<td style="text-align: center;"><code>boolean</code></td>
-<td><strong>Deprecated</strong>, use <code>fuzzyMatching</code>. If the fuzzy trip matcher should be used to match trips.</td>
-<td style="text-align: center;"><em>Optional</em></td>
-<td><code>false</code></td>
-<td style="text-align: center;">2.0</td>
-</tr>
-<tr>
 <td>previewInterval</td>
 <td style="text-align: center;"><code>duration</code></td>
 <td>TODO</td>
@@ -3494,14 +3486,6 @@ responds only with the newest data.</p>
 </tbody>
 </table>
 <h5 id="parameter-details">Parameter details</h5>
-<h4 id="u__8__fuzzyTripMatching">fuzzyTripMatching</h4>
-
-<p><strong>Since version:</strong> <code>2.0</code> ∙ <strong>Type:</strong> <code>boolean</code> ∙ <strong>Cardinality:</strong> <code>Optional</code> ∙ <strong>Default value:</strong> <code>false</code> <br />
-<strong>Path:</strong> /updaters/[8] </p>
-<p><strong>Deprecated</strong>, use <code>fuzzyMatching</code>. If the fuzzy trip matcher should be used to match trips.</p>
-<p><code>true</code> is the same as <code>"fuzzyMatching" : {}</code>. This parameter is ignored if <code>fuzzyMatching</code> is
-set, so both can be set in a configuration used by OTP versions with and without
-<code>fuzzyMatching</code>.</p>
 <h4 id="u__8__url">url</h4>
 
 <p><strong>Since version:</strong> <code>2.0</code> ∙ <strong>Type:</strong> <code>string</code> ∙ <strong>Cardinality:</strong> <code>Required</code> <br />
@@ -3519,9 +3503,9 @@ renamed by the loader when processed:</p>
 <p>The fuzzy trip matcher identifies the scheduled trip of a SIRI-ET message by its last stop,
 line, service date and the aimed times of the first and last call. Use it for producers whose
 messages do not contain usable trip ids.</p>
-<p>If this parameter is set, fuzzy trip matching is enabled with the given options and the
-deprecated <code>fuzzyTripMatching</code> parameter is ignored. Use an empty object <code>{}</code> to enable fuzzy
-trip matching with the default options.</p>
+<p>If this parameter is set, fuzzy trip matching is enabled with the given options. Use an empty
+object <code>{}</code> to enable fuzzy trip matching with the default options. If it is not set, fuzzy
+trip matching is disabled.</p>
 <p>If a trip matches the aimed times exactly, it is used. Otherwise, if more than one trip matches
 within the time tolerance, the message is rejected.</p>
 <h4 id="u__8__fuzzyMatching_timeTolerance">timeTolerance</h4>
@@ -3741,14 +3725,6 @@ GTFS-RT TripUpdates.</p>
 <td style="text-align: center;">2.7</td>
 </tr>
 <tr>
-<td><a href="#u__15__fuzzyTripMatching">fuzzyTripMatching</a></td>
-<td style="text-align: center;"><code>boolean</code></td>
-<td><strong>Deprecated</strong>, use <code>fuzzyMatching</code>. If the fuzzy trip matcher should be used to match trips.</td>
-<td style="text-align: center;"><em>Optional</em></td>
-<td><code>false</code></td>
-<td style="text-align: center;">2.7</td>
-</tr>
-<tr>
 <td>timeout</td>
 <td style="text-align: center;"><code>duration</code></td>
 <td>The HTTP timeout to download the updates.</td>
@@ -3791,14 +3767,6 @@ GTFS-RT TripUpdates.</p>
 </tbody>
 </table>
 <h5 id="parameter-details_2">Parameter details</h5>
-<h4 id="u__15__fuzzyTripMatching">fuzzyTripMatching</h4>
-
-<p><strong>Since version:</strong> <code>2.7</code> ∙ <strong>Type:</strong> <code>boolean</code> ∙ <strong>Cardinality:</strong> <code>Optional</code> ∙ <strong>Default value:</strong> <code>false</code> <br />
-<strong>Path:</strong> /updaters/[15] </p>
-<p><strong>Deprecated</strong>, use <code>fuzzyMatching</code>. If the fuzzy trip matcher should be used to match trips.</p>
-<p><code>true</code> is the same as <code>"fuzzyMatching" : {}</code>. This parameter is ignored if <code>fuzzyMatching</code> is
-set, so both can be set in a configuration used by OTP versions with and without
-<code>fuzzyMatching</code>.</p>
 <h4 id="u__15__url">url</h4>
 
 <p><strong>Since version:</strong> <code>2.7</code> ∙ <strong>Type:</strong> <code>uri</code> ∙ <strong>Cardinality:</strong> <code>Required</code> <br />
@@ -3816,9 +3784,9 @@ renamed by the loader when processed:</p>
 <p>The fuzzy trip matcher identifies the scheduled trip of a SIRI-ET message by its last stop,
 line, service date and the aimed times of the first and last call. Use it for producers whose
 messages do not contain usable trip ids.</p>
-<p>If this parameter is set, fuzzy trip matching is enabled with the given options and the
-deprecated <code>fuzzyTripMatching</code> parameter is ignored. Use an empty object <code>{}</code> to enable fuzzy
-trip matching with the default options.</p>
+<p>If this parameter is set, fuzzy trip matching is enabled with the given options. Use an empty
+object <code>{}</code> to enable fuzzy trip matching with the default options. If it is not set, fuzzy
+trip matching is disabled.</p>
 <p>If a trip matches the aimed times exactly, it is used. Otherwise, if more than one trip matches
 within the time tolerance, the message is rejected.</p>
 <h4 id="u__15__fuzzyMatching_timeTolerance">timeTolerance</h4>
@@ -3844,13 +3812,12 @@ the chance that more than one trip matches, in which case the message is rejecte
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="nt">"type"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"siri-et-lite"</span><span class="p">,</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="nt">"feedId"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"sta"</span><span class="p">,</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nt">"url"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"https://example.com/siri-lite/estimated-timetable/xml"</span><span class="p">,</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="nt">"fuzzyTripMatching"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">      </span><span class="nt">"fuzzyMatching"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">        </span><span class="nt">"timeTolerance"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"59s"</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">      </span><span class="p">}</span>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="p">]</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="p">}</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="nt">"fuzzyMatching"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">        </span><span class="nt">"timeTolerance"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"59s"</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="p">}</span>
 </code></pre></div>
 <!-- siri-et-lite END -->
 
